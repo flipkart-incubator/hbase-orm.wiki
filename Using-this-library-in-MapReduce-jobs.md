@@ -1,6 +1,4 @@
-# Using this library in MapReduce jobs
-
-## Mapper
+## In Mapper
 If your MapReduce job is reading from an HBase table, in your `map()` method, HBase's `Result` object can be converted to object of your bean-like class using below method: 
 
 ```java
@@ -14,7 +12,7 @@ For example:
 Citizen e = hbObjectMapper.readValue(key, value, Citizen.class);
 ```
 
-## Reducer
+## In Reducer
 If your MapReduce job is writing to an HBase table, in your `reduce()` method, object of your bean-like class can be converted to HBase's `Put` (for row contents) and `ImmutableBytesWritable` (for row key) using below methods:
 
 ```java
@@ -31,7 +29,7 @@ For example, below code in Reducer writes your object as one HBase row with appr
 Citizen citizen = new Citizen(/*details*/);
 context.write(hbObjectMapper.getRowKey(citizen), hbObjectMapper.writeValueAsPut(citizen));
 ```
-## Unit-test for Mapper
+## In unit-test for Mapper
 If your MapReduce job is reading from an HBase table, you would want to unit-test your `map()` method as below.
 
 Object of your bean-like class can be converted to HBase's `Result` (for row contents) and `ImmutableBytesWritable` (for row key) using below methods:
@@ -60,7 +58,7 @@ citizenMapDriver
 .runTest();
 ```
 
-## Unit-test for Reducer
+## In unit-test for Reducer
 If your MapReduce job is writing to an HBase table, you would want to unit-test your `reduce()` method as below.
 
 HBase's `Put` object can be converted to your object of you bean-like class using below method:
